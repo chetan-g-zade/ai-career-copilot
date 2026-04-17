@@ -1,0 +1,24 @@
+# ============================================================
+# AI Career Copilot — API Dev/Test Dependencies
+# ============================================================
+
+-r requirements.txt
+
+# Testing
+pytest==8.3.3
+pytest-asyncio==0.24.0
+pytest-cov==6.0.0
+httpx==0.28.0          # async test client
+factory-boy==3.3.1
+faker==33.0.0
+
+# Linting / Type checking
+ruff==0.8.0
+mypy==1.13.0
+black==24.10.0
+
+# Type stubs
+types-passlib==1.7.7.20240819
+types-python-jose==3.3.4.20240106
+types-python-dateutil==2.9.0.20241206
+sqlalchemy[mypy]==2.0.36

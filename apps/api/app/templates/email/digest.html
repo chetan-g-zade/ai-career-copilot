@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Daily Job Matches</title>
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f4f6f9;
+      color: #1a1a2e;
+      line-height: 1.6;
+    }
+
+    .wrapper {
+      max-width: 620px;
+      margin: 32px auto;
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+      padding: 36px 40px;
+      text-align: center;
+    }
+    .header .logo {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #e94560;
+      margin-bottom: 8px;
+    }
+    .header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+    .header .subtitle {
+      font-size: 14px;
+      color: #a0aec0;
+    }
+
+    /* Greeting */
+    .greeting {
+      padding: 28px 40px 8px;
+      font-size: 15px;
+      color: #4a5568;
+    }
+
+    /* Section label */
+    .section-label {
+      padding: 16px 40px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #a0aec0;
+    }
+
+    /* Job card */
+    .job-card {
+      margin: 0 24px 16px;
+      border: 1px solid #e8ecf0;
+      border-radius: 10px;
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+    .job-card-header {
+      padding: 20px 24px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid #f0f2f5;
+    }
+    .job-title-block .job-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-bottom: 2px;
+    }
+    .job-title-block .job-company {
+      font-size: 13px;
+      color: #4a5568;
+    }
+    .job-title-block .job-meta {
+      font-size: 12px;
+      color: #718096;
+      margin-top: 4px;
+    }
+    .remote-badge {
+      display: inline-block;
+      background: #ebf8ff;
+      color: #2b6cb0;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 20px;
+      margin-left: 6px;
+    }
+
+    /* Score badge */
+    .score-badge {
+      text-align: center;
+      min-width: 62px;
+    }
+    .score-number {
+      font-size: 28px;
+      font-weight: 800;
+      line-height: 1;
+      color: #1a1a2e;
+    }
+    .score-grade {
+      font-size: 11px;
+      font-weight: 700;
+      color: #ffffff;
+      background: #e94560;
+      padding: 2px 8px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-top: 4px;
+    }
+    .score-grade.grade-a { background: #38a169; }
+    .score-grade.grade-b { background: #3182ce; }
+    .score-grade.grade-c { background: #d69e2e; }
+    .score-grade.grade-d { background: #e53e3e; }
+
+    /* Card body */
+    .job-card-body {
+      padding: 14px 24px 18px;
+    }
+    .ai-summary {
+      font-size: 13px;
+      color: #4a5568;
+      font-style: italic;
+      margin-bottom: 12px;
+      padding-left: 10px;
+      border-left: 3px solid #e94560;
+    }
+    .skills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .skill-chip {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 20px;
+      background: #ebf8ff;
+      color: #2b6cb0;
+    }
+    .skill-chip.missing {
+      background: #fff5f5;
+      color: #c53030;
+    }
+    .salary-line {
+      font-size: 12px;
+      color: #38a169;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    /* Apply button */
+    .apply-btn {
+      display: inline-block;
+      background: #1a1a2e;
+      color: #ffffff !important;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 6px;
+      letter-spacing: 0.5px;
+    }
+
+    /* Footer */
+    .footer {
+      padding: 28px 40px;
+      text-align: center;
+      border-top: 1px solid #f0f2f5;
+    }
+    .footer p {
+      font-size: 12px;
+      color: #a0aec0;
+      margin-bottom: 4px;
+    }
+    .footer a {
+      color: #e94560;
+      text-decoration: none;
+    }
+    .divider {
+      height: 1px;
+      background: #f0f2f5;
+      margin: 0 40px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="logo">{{ app_name }}</div>
+      <h1>Your Top Matches Today</h1>
+      <div class="subtitle">AI-curated job matches based on your resume</div>
+    </div>
+
+    <!-- Greeting -->
+    <div class="greeting">
+      Hi {{ recipient_name }}, here are your top <strong>{{ total_matches }}</strong>
+      job matches for today. Each one was scored by AI against your resume.
+    </div>
+
+    <div class="section-label">Top Matches &mdash; Ranked by Fit Score</div>
+
+    <!-- Job cards -->
+    {% for job in job_cards %}
+    <div class="job-card">
+      <div class="job-card-header">
+        <div class="job-title-block">
+          <div class="job-title">
+            {{ job.title }}
+            {% if job.is_remote %}<span class="remote-badge">Remote</span>{% endif %}
+          </div>
+          <div class="job-company">{{ job.company }}</div>
+          <div class="job-meta">
+            {{ job.location }} &nbsp;&middot;&nbsp;
+            {{ job.employment_type }} &nbsp;&middot;&nbsp;
+            {{ job.experience_level }}
+          </div>
+        </div>
+        <div class="score-badge">
+          <div class="score-number">{{ job.overall_score }}</div>
+          <div class="score-grade {% if job.grade.startswith('A') %}grade-a{% elif job.grade.startswith('B') %}grade-b{% elif job.grade.startswith('C') %}grade-c{% else %}grade-d{% endif %}">
+            {{ job.grade }}
+          </div>
+        </div>
+      </div>
+
+      <div class="job-card-body">
+        {% if job.ai_summary %}
+        <div class="ai-summary">{{ job.ai_summary }}</div>
+        {% endif %}
+
+        {% if job.salary_min and job.salary_max %}
+        <div class="salary-line">
+          💰 ${{ "{:,}".format(job.salary_min) }} – ${{ "{:,}".format(job.salary_max) }} / year
+        </div>
+        {% endif %}
+
+        {% if job.matching_skills %}
+        <div class="skills-row">
+          {% for skill in job.matching_skills %}
+          <span class="skill-chip">✓ {{ skill }}</span>
+          {% endfor %}
+          {% for skill in job.missing_skills %}
+          <span class="skill-chip missing">✗ {{ skill }}</span>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <a href="{{ job.apply_url }}" class="apply-btn">View &amp; Apply →</a>
+      </div>
+    </div>
+    {% endfor %}
+
+    <div style="height: 16px;"></div>
+    <div class="divider"></div>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>
+        You're receiving this because you have daily digest enabled.<br/>
+        <a href="{{ app_url }}/settings">Manage preferences</a> &nbsp;&middot;&nbsp;
+        <a href="{{ app_url }}/matches">View all matches</a>
+      </p>
+      <p style="margin-top: 8px;">© 2024 {{ app_name }}. All rights reserved.</p>
+    </div>
+
+  </div>
+</body>
+</html>

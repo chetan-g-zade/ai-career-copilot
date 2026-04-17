@@ -1,0 +1,46 @@
+version: "3.9"
+
+# ============================================================
+# Dev overrides — hot reload, source mounts, debug ports
+# Merged automatically when running: make dev
+# ============================================================
+
+services:
+
+  api:
+    build:
+      dockerfile: Dockerfile.dev
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload --log-level debug
+    volumes:
+      - ./apps/api:/app
+      - uploads-data:/app/uploads
+    environment:
+      APP_ENV: development
+      LOG_LEVEL: DEBUG
+
+  celery-worker:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile.dev
+    command: celery -A app.infrastructure.celery.celery_app worker --loglevel=debug --concurrency=2 --pool=solo
+    volumes:
+      - ./apps/api:/app
+
+  celery-beat:
+    build:
+      context: ./apps/api
+      dockerfile: Dockerfile.dev
+    volumes:
+      - ./apps/api:/app
+
+  web:
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile.dev
+    command: npm run dev
+    volumes:
+      - ./apps/web:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      NODE_ENV: development
